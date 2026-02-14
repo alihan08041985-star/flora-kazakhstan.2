@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flora AI Kazakhstan Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">🌿 Flora AI Kazakhstan</div>
+        <div class="lang-toggle">
+            <button onclick="changeLang('kz')">KZ</button> | 
+            <button onclick="changeLang('en')">EN</button>
+        </div>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="ai-input" placeholder="Маңғыстауда өсетін өсімдік...">
+        <button onclick="askGeneralAI()" class="ai-ask-btn">🔍 AI Ask</button>
+    </div>
+    
+    <div class="sub-search">
+        <input type="text" placeholder="Аты немесе сипаттамасы..." disabled style="background:none; border:none; text-align:center; width:100%;">
+    </div>
+
+    <main id="plant-grid"></main>
+
+    <div id="grow-modal" class="hidden">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <h2 id="m-name">Өсімдік аты</h2>
+            
+            <div class="summary-text" id="m-summary">
+                Күйі: Қалыпты...
+            </div>
+
+            <div class="plant-visual-large">🌱</div>
+
+            <div class="progress-bar-container">
+                <div id="growth-fill"></div>
+            </div>
+            
+            <div class="stats-info">
+                <span>Нақты биіктігі: <span id="m-height-val">0.0 см</span></span>
+            </div>
+
+            <div class="icon-stats">
+                <div class="i-stat">💧 Су <br><span id="s-water">90</span>%</div>
+                <div class="i-stat">❤️ Денсаулық <br>100%</div>
+                <div class="i-stat">🌡️ Температура <br>22°C</div>
+            </div>
+
+            <div class="action-buttons-row">
+                <button class="act-btn water-btn" onclick="updateStat('water')">💧 Су құю</button>
+                <button class="act-btn sun-btn">☀️ Күн көзі</button>
+            </div>
+            
+            <button class="ai-heal-btn" onclick="askGrowHelp()">👹 ИИ ЕМДЕУ</button>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

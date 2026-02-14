@@ -1,0 +1,163 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f2f4f6; /* Сәл сұрлау фон */
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: white;
+    align-items: center;
+}
+.logo-area { font-weight: bold; color: #2e7d32; font-size: 1.1em; }
+.lang-toggle button { border: 1px solid #ccc; background: none; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+
+/* Іздеу */
+.search-container {
+    background: white;
+    max-width: 800px;
+    margin: 20px auto 10px;
+    padding: 5px;
+    border-radius: 8px;
+    display: flex;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+#ai-input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    outline: none;
+    font-size: 1em;
+}
+.ai-ask-btn {
+    background: #e0e0e0;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.sub-search { max-width: 600px; margin: 0 auto 20px; opacity: 0.6; }
+
+/* Карточкалар */
+#plant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 20px 40px;
+}
+.plant-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.card-emoji { font-size: 40px; display: block; margin-bottom: 10px; }
+.plant-card h3 { margin: 5px 0 15px; font-size: 1.1em; }
+
+.card-stats {
+    font-size: 0.85em;
+    color: #666;
+    margin-bottom: 15px;
+    text-align: left; /* Суретте сол жаққа жабысқан */
+}
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 2px;
+}
+.badge { font-weight: bold; }
+.badge.HARD { color: #d32f2f; }
+.badge.NORMAL { color: #f57c00; }
+.badge.EASY { color: #388e3c; }
+
+.grow-btn {
+    width: 100%;
+    background: #388e3c; /* Қою жасыл */
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* МОДАЛКА СТИЛІ (Сурет бойынша) */
+.hidden { display: none; }
+#grow-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000;
+}
+.modal-backdrop {
+    position: absolute; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(2px);
+}
+.modal-content {
+    position: relative;
+    background: #fdfdfd;
+    width: 400px;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #aaa; }
+
+#m-name { margin-top: 0; text-align: left; font-size: 1.4em; }
+
+/* Сипаттама */
+.summary-text {
+    text-align: left;
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.plant-visual-large { font-size: 80px; margin: 10px 0; }
+
+.progress-bar-container {
+    width: 100%; background: #eee; height: 8px; border-radius: 4px; overflow: hidden; margin: 10px 0;
+}
+#growth-fill { height: 100%; background: #4caf50; width: 0%; transition: 0.3s; }
+
+.stats-info { text-align: left; font-size: 0.9em; color: #666; margin-bottom: 15px; }
+
+.icon-stats {
+    display: flex; justify-content: space-around;
+    margin-bottom: 20px; font-size: 0.8em; color: #444;
+}
+.i-stat span { font-weight: bold; font-size: 1.2em; }
+
+/* Батырмалар қатары */
+.action-buttons-row { display: flex; gap: 10px; margin-bottom: 15px; }
+.act-btn {
+    flex: 1; padding: 12px; border: none; border-radius: 8px;
+    cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.water-btn { background: #e3f2fd; color: #0277bd; }
+.sun-btn { background: #fffde7; color: #f9a825; }
+
+/* Көк ИИ батырмасы */
+.ai-heal-btn {
+    width: 100%;
+    background: #0288d1; /* Көк түс */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1em;
+}
+.ai-heal-btn:hover { background: #0277bd; }
